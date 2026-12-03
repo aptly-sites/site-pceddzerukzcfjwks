@@ -294,12 +294,10 @@ function showingPicker(home){
 }
 function showListingActivityToast(home,listingContent){
  const count=home.activeApplications;
- const hasCount=Number.isSafeInteger(count)&&count>=0;
- const active=hasCount&&count>0;
- const headline=hasCount?'Listing activity':'Rental listing';
+ const active=Number.isSafeInteger(count)&&count>0;
+ const headline=active?'Listing activity':'Rental listing';
  const detail=active?count+' active application'+(count===1?'':'s')+' for this home.'
-   :hasCount?'No active applications for this home.'
-   :home.availableDate?availabilityLabel(home.availableDate):'Contact the leasing team for availability.';
+   :'This property generally rents quickly. You should tour and apply soon.';
  const toast=el('div','','activity-toast');
  const icon=el('img','','activity-toast-icon');
  icon.src='feature-icons/'+(active?'toast-applications.webp':'toast-home.webp');
