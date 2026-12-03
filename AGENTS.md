@@ -28,3 +28,8 @@ via the GitHub Actions workflow already checked in at
 - If a request genuinely seems to need a different architecture (e.g. real
   interactivity, a backend, a build step that doesn't exist yet), say so
   and ask before restructuring the repo — don't decide that silently.
+
+## Website build plans
+
+For every website build or rebuild, use the `website-accessibility-tools` skill.
+Include the sitewide accessibility button in the build plan and verify it before launch.

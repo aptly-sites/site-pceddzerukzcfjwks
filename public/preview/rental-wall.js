@@ -38,7 +38,7 @@
     panel.classList.add('has-homes');
     if (homes.length <= tiles.length) return;
     let next = tiles.length, index = 0, visible = false, timer;
-    const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+    const reduced = (window.hhMotionPreference || matchMedia('(prefers-reduced-motion:reduce)'));
     let loading = false;
     async function advance() {
       if (loading) return;

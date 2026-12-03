@@ -1,7 +1,7 @@
 (() => {
   const wall=document.querySelector('.review-window');
   const group=wall.firstElementChild, toggle=document.querySelector('.wall-toggle');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced=(window.hhMotionPreference || matchMedia('(prefers-reduced-motion: reduce)'));
   const copy=group.cloneNode(true);
   copy.setAttribute('aria-hidden','true');
   copy.inert=true;

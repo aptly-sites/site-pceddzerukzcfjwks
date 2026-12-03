@@ -282,7 +282,7 @@ function showListingActivityToast(home,listingContent){
    clearTimeout(expiry);
    if(toast.classList.contains('leaving'))return;
    toast.classList.add('leaving');
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches)toast.remove();
+   if((window.hhMotionPreference || matchMedia('(prefers-reduced-motion: reduce)')).matches)toast.remove();
    else setTimeout(()=>toast.remove(),950);
  }
  close.onclick=dismiss;
@@ -403,7 +403,7 @@ function search(allHomes){
    map=L.map(box,{scrollWheelZoom:false}).setView([33.56,-112.2],10);tiles(map,box);
    group=L.markerClusterGroup({maxClusterRadius:36,iconCreateFunction:c=>L.divIcon({className:'cluster',iconSize:[54,54],html:c.getChildCount()+'<small>HOMES</small>'})}).addTo(map);
  }else box.textContent='Map unavailable. Browse the home previews below.';
- const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const reduced=(window.hhMotionPreference || matchMedia('(prefers-reduced-motion:reduce)'));
  let offset=0,target=0,visible=false,frame=0,lastTime=0,step=1,lastInput=0;
  const wrap=n=>(n%results.length+results.length)%results.length;
  function paint(){

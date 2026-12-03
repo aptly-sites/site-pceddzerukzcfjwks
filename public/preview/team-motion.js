@@ -57,7 +57,7 @@
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
  const joints={1:[.50,.21,.67,.27,.65,.41,.49,.53],2:[.50,.22,.30,.26,.23,.44,.31,.55],3:[.52,.23,.32,.28,.28,.44,.56,.55],4:[.50,.21,.70,.28,.68,.43,.49,.55],5:[.50,.20,.68,.27,.73,.42,.67,.50]};
  const actors=[...group.querySelectorAll('img')];
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const reduced=(window.hhMotionPreference || matchMedia('(prefers-reduced-motion: reduce)'));
  let visible=true,frame=0;
  Promise.all(actors.map(async img=>{
    await img.decode();const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);

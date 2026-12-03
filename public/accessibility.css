@@ -1,0 +1,197 @@
+.hh-accessibility {
+  --hh-tool-edge: max(.75rem, env(safe-area-inset-left));
+  --hh-tool-bottom: max(1rem, env(safe-area-inset-bottom));
+  font: 400 16px/1.4 system-ui, sans-serif;
+  color: #25392d;
+}
+
+body:has(> .jump-cactus, > .city-cactus) .hh-accessibility {
+  --hh-tool-edge: calc(max(.75rem, env(safe-area-inset-left)) + 60px);
+}
+
+.hh-accessibility .hh-accessibility-launch {
+  position: fixed;
+  z-index: 1001;
+  bottom: var(--hh-tool-bottom);
+  left: var(--hh-tool-edge);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid #fff7e7;
+  border-radius: 50%;
+  background: #24483d;
+  color: #fff7e7;
+  box-shadow: 0 4px 14px #192d2838;
+  cursor: pointer;
+}
+
+.hh-accessibility .hh-accessibility-launch:hover { background: #17372c; }
+
+.hh-accessibility .hh-accessibility-panel {
+  position: fixed;
+  inset: auto auto var(--hh-tool-bottom) max(.75rem, env(safe-area-inset-left));
+  box-sizing: border-box;
+  width: min(23rem, calc(100% - 1.5rem - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  max-width: none;
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 1.1rem;
+  border: 1px solid #d6cab3;
+  border-radius: 1rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fffaf0;
+  color: #25392d;
+  box-shadow: 0 12px 38px #192d284a;
+  text-align: left;
+}
+
+.hh-accessibility-panel::backdrop { background: #17291d55; }
+
+.hh-accessibility-heading,
+.hh-accessibility-size,
+.hh-accessibility-size > div {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.hh-accessibility-heading,
+.hh-accessibility-size { justify-content: space-between; }
+
+.hh-accessibility-heading h2 {
+  margin: 0;
+  color: inherit;
+  font: 700 1.25rem/1.25 system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+.hh-accessibility-heading form { margin: 0; }
+.hh-accessibility-size { margin-block: .8rem .95rem; font-weight: 650; }
+.hh-accessibility-size output { min-width: 3ch; text-align: center; }
+
+.hh-accessibility-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: .45rem;
+  margin-block: .6rem;
+}
+
+.hh-accessibility-panel button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .45rem .55rem;
+  border: 1px solid #bfb29a;
+  border-radius: .55rem;
+  background: #fffdf8;
+  color: inherit;
+  font: 600 .875rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.hh-accessibility-heading button,
+.hh-accessibility-size button { font-size: 1.15rem; }
+.hh-accessibility-panel button[aria-pressed="true"] { background: #24483d; color: #fffaf0; border-color: #24483d; }
+.hh-accessibility-panel button:hover:not([aria-disabled="true"]) { border-color: currentColor; }
+.hh-accessibility-panel button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.hh-accessibility-panel [data-reset] { width: 100%; margin-top: .3rem; }
+.hh-accessibility button:focus-visible { outline: 3px solid #9b4929; outline-offset: 2px; }
+
+html[data-hh-resized-text] [style*="--hh-accessibility-font-size"] {
+  font-size: var(--hh-accessibility-font-size) !important;
+  overflow-wrap: anywhere;
+}
+
+html[data-hh-resized-text] :is(.fifty-copy h3, .postcard h1 span, .journal-page .article-heading h1) { white-space: normal; }
+
+html[data-hh-resized-text] :is(input,select,textarea):not(.hh-accessibility *) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+html[data-hh-readable] :is(h1,h2,h3,h4,h5,h6,p,a,button,label,legend,input,select,textarea,li,dt,dd,span,strong,em,small,summary,td,th,blockquote,figcaption,output):not(.hh-accessibility *, .leaflet-container *, .fifty h2, .fifty h2 *) {
+  font-family: system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+html[data-hh-underline] a[href]:not(.skip-link, .leaflet-container a),
+html[data-hh-underline] a[href]:not(.skip-link, .leaflet-container a) :is(span,strong,small) {
+  text-decoration: underline !important;
+  text-underline-offset: .16em;
+}
+
+html[data-hh-display="grayscale"] { filter: grayscale(1); }
+html[data-hh-display="negative"] { filter: invert(1) hue-rotate(180deg); }
+
+html[data-hh-display="high"] {
+  --hh-display-background: #000;
+  --hh-display-text: #fff;
+  --hh-display-link: #ffec80;
+  color-scheme: dark;
+}
+
+html[data-hh-display="light"] {
+  --hh-display-background: #fff;
+  --hh-display-text: #141414;
+  --hh-display-link: #153e87;
+  color-scheme: light;
+}
+
+html:is([data-hh-display="high"], [data-hh-display="light"]),
+html:is([data-hh-display="high"], [data-hh-display="light"]) body {
+  background: var(--hh-display-background) !important;
+  color: var(--hh-display-text) !important;
+}
+
+html:is([data-hh-display="high"], [data-hh-display="light"]) body :where(header, nav, main, section, article, aside, footer, div, p, h1,h2,h3,h4,h5,h6,ul,ol,li,dl,dt,dd,figcaption,table,td,th,details,summary,dialog,label):not(.hh-accessibility, .hh-accessibility *, .leaflet-container, .leaflet-container *, svg *) {
+  background: var(--hh-display-background) !important;
+  color: var(--hh-display-text) !important;
+}
+
+html:is([data-hh-display="high"], [data-hh-display="light"]) body :where(a, span, strong, b, em, i, small, time):not(.hh-accessibility *, .leaflet-container *, svg *) {
+  color: inherit !important;
+}
+
+html:is([data-hh-display="high"], [data-hh-display="light"]) body a[href]:not(.leaflet-container a, .hh-accessibility *) {
+  background: var(--hh-display-background) !important;
+  color: var(--hh-display-link) !important;
+  text-decoration: underline !important;
+  text-underline-offset: .16em;
+}
+
+html:is([data-hh-display="high"], [data-hh-display="light"]) body :where(button,input,select,textarea):not(.hh-accessibility *, .leaflet-container *) {
+  background: var(--hh-display-background) !important;
+  color: var(--hh-display-text) !important;
+  border-color: currentColor !important;
+}
+
+html[data-hh-reduce-motion], html[data-hh-reduce-motion] *,
+html[data-hh-reduce-motion] *::before, html[data-hh-reduce-motion] *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-hh-reduce-motion] .team-film { display: none; }
+html[data-hh-reduce-motion] .fifty h2 { height: auto; margin-bottom: 2rem; }
+html[data-hh-reduce-motion] :is(.fifty-track, .fifty-letter) { position: static; height: auto; }
+html[data-hh-reduce-motion] .fifty-letter.landed { animation: none; }
+
+@media (max-width: 760px) {
+  body:has(.hh-accessibility) .activity-toast { bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+}
+
+/* WebKit can paint a long native select value beyond its label's grid cell. */
+html[data-hh-resized-text] #owner-inquiry label:has(select) {
+  overflow: clip;
+  overflow-clip-margin: 5px;
+}
+
+@media (forced-colors: active) {
+  .hh-accessibility button { border: 1px solid ButtonText; }
+  .hh-accessibility-panel button[aria-pressed="true"] { border: 2px solid Highlight; }
+  .hh-accessibility button:focus-visible { outline-color: Highlight; }
+}

@@ -4,7 +4,7 @@ const brushPoints = [
   [98, 352], [116, 396], [162, 431], [229, 448], [296, 440], [351, 410],
   [393, 361], [423, 301],
 ];
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = (window.hhMotionPreference || matchMedia('(prefers-reduced-motion: reduce)'));
 
 function installPortraitReveal(card, index) {
   const canvas = card.querySelector('canvas');
@@ -89,6 +89,13 @@ function installPortraitReveal(card, index) {
     frame = requestAnimationFrame(animate);
   }
 
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+    cancelAnimationFrame(frame);
+    head = open ? length : 0;
+    tail = 0;
+    paint();
+  });
   photo.addEventListener('load', paint);
   card.parentElement.addEventListener('pointerenter', event => {
     if (event.pointerType === 'touch') return;
