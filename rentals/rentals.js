@@ -9,6 +9,36 @@ function availabilityLabel(value){
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  return day<=today?'Available Now':'Available '+date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Phoenix'});
 }
+function leasingInquiry(home){
+ const dialog=document.getElementById('leasing-inquiry');
+ const form=dialog.querySelector('form'),status=form.querySelector('[role=status]');
+ const submit=form.querySelector('[type=submit]');
+ dialog.querySelector('[data-inquiry-listing]').textContent=address(home)||title(home);
+ dialog.querySelector('[data-close-inquiry]').onclick=()=>dialog.close();
+ form.onsubmit=async event=>{
+   event.preventDefault();
+   if(submit.disabled)return;
+   const data={...Object.fromEntries(new FormData(form)),listingId:home._id};
+   submit.disabled=true;
+   status.textContent='Sending your message…';
+   try{
+     const response=await fetch(form.action,{
+       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
+     });
+     const result=await response.json();
+     status.textContent=result.message || 'Your message could not be sent. Please call leasing for help.';
+     if(response.ok)form.reset();
+   }catch{
+     status.textContent='Your message could not be sent. Please call leasing for help.';
+   }finally{
+     submit.disabled=false;
+   }
+ };
+ const trigger=button('Contact Us',()=>dialog.showModal(),'leasing-contact-link');
+ trigger.setAttribute('aria-haspopup','dialog');
+ trigger.setAttribute('aria-controls',dialog.id);
+ return trigger;
+}
 function bookingPanel(aside,home){
  const base=home.marketRent?.amount,deposit=home.deposit?.amount;
  const fmt=n=>Number.isFinite(n)?(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'}):'Amount pending';
@@ -32,11 +62,11 @@ function bookingPanel(aside,home){
    aside.append(el('h3','One-time move-in costs'));addRows(once);
    aside.append(el('h3','Estimated move-in costs'),el('strong',Number.isFinite(base)?fmt(sum(monthly)+sum(once)):'Amount pending'),el('p','Estimates include the first month and listed charges with published amounts. Final charges are confirmed upon approval.','cost-note'));
  }else aside.append(link('View current fees and move-in costs',portal+encodeURIComponent(home._id)));
- const contact=el('div','','leasing-contact');
+ const contact=el('div','','leasing-contact'),contactActions=el('div','','leasing-contact-actions');
  const phone=String(home.leasingPhone||'').replace(/[^0-9+]/g,'');
  if(/^\+?\d{7,15}$/.test(phone)){
    const formatted=phone.replace(/^\+?1?(\d{3})(\d{3})(\d{4})$/,'$1-$2-$3');
-   contact.append(link('Call leasing: '+formatted,'tel:'+phone));
+   contactActions.append(link('Call Leasing: '+formatted,'tel:'+phone));
  }
  const share=el('details','','listing-share');
  const url=location.protocol==='file:'?portal+encodeURIComponent(home._id):new URL(path(home),location.href).href;
@@ -60,7 +90,8 @@ function bookingPanel(aside,home){
  openRequirements.setAttribute('aria-haspopup','dialog');
  openRequirements.setAttribute('aria-controls',requirements.id);
  const bookingActions=actions(home);bookingActions.firstElementChild.href="#tour-availability";
- contact.append(openRequirements);aside.append(contact,bookingActions);
+ contactActions.append(leasingInquiry(home));
+ contact.append(contactActions,openRequirements);aside.append(contact,bookingActions);
 }
 function listingHero(home){
  const urls=photos(home),hero=el('section','','listing-hero');
@@ -270,8 +301,12 @@ function showListingActivityToast(home,listingContent){
    :hasCount?'No active applications for this home.'
    :home.availableDate?availabilityLabel(home.availableDate):'Contact the leasing team for availability.';
  const toast=el('div','','activity-toast');
- const flame=el('span',active?'🔥':'⌂');
- flame.setAttribute('aria-hidden','true');
+ const icon=el('img','','activity-toast-icon');
+ icon.src='feature-icons/'+(active?'toast-applications.webp':'toast-home.webp');
+ icon.alt='';
+ icon.width=56;
+ icon.height=56;
+ icon.decoding='async';
  const message=el('div');
  message.setAttribute('role','status');
  message.append(el('small',headline),el('strong',detail));
@@ -286,7 +321,7 @@ function showListingActivityToast(home,listingContent){
    else setTimeout(()=>toast.remove(),950);
  }
  close.onclick=dismiss;
- toast.append(flame,message,close);
+ toast.append(icon,message,close);
  setTimeout(()=>{
    if(!listingContent.isConnected) return;
    listingContent.append(toast);

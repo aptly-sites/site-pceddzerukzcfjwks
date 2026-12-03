@@ -1,6 +1,5 @@
 import '../../rentals/listing-metadata.js';
-
-const feed='https://app.getaptly.com/api/portal/listings/PcedDzeRuKZCfJwkS';
+import {publishedRentals} from '../_lib/rental-feed.js';
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export async function onRequest({request,next}){
@@ -11,10 +10,7 @@ export async function onRequest({request,next}){
  if(request.method!=='GET'||!page.ok||(!detail&&!index)||!page.headers.get('content-type')?.includes('text/html'))return page;
  let homes;
  try{
-   const response=await fetch(feed,{signal:AbortSignal.timeout(5000),cf:{cacheTtl:120}});
-   if(!response.ok)throw Error();
-   const payload=await response.json();
-   homes=payload.data.filter(h=>h._id && h.publishedForRent!==false);
+   homes=await publishedRentals();
  }catch{return page}
  const home=homes.find(h=>h._id===url.searchParams.get('id'));
  const rewrite=new HTMLRewriter();

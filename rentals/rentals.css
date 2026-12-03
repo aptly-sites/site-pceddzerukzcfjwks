@@ -92,7 +92,25 @@ body[data-page=index] .search-mast h1{align-self:center;margin:10px 0 18px;text-
 .tour-section{padding:clamp(20px,3vw,40px);border-radius:18px;background:#fff9ec;border:1px solid #d8cdb8}.tour-section h2{margin:0}.listing-questions details{border-bottom:1px solid #cdbfa8}.listing-questions summary{display:list-item;border-radius:0;background:none;color:inherit;padding:14px 0;font-weight:650}.listing-questions details p{margin:0 0 16px}.school-map{height:330px;min-height:0;margin-bottom:8px}.listing-schools ol{padding-left:2rem}.listing-schools li{padding:8px 0;border-bottom:1px solid #ddd3bf}.listing-schools small{display:block}.school-marker{border-radius:50%;background:#244c43;color:white;border:2px solid white;text-align:center;line-height:22px;font-weight:700}
 .booking .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .booking .actions a{display:grid;place-items:center;min-height:44px;padding:9px 6px;text-align:center}
-.leasing-contact{border-top:1px solid #d8cdb8;margin-top:16px;padding-top:12px}.leasing-contact>a{margin:0}
+.leasing-contact{border-top:1px solid #d8cdb8;margin-top:16px;padding-top:12px}
+.leasing-contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1rem}
+.leasing-contact-actions a,.booking .leasing-contact-link{margin:0;padding:0;color:#244c43;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.booking .leasing-contact-link{border:0;background:none;cursor:pointer}
+#leasing-inquiry{box-sizing:border-box;width:min(27rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);padding:1.5rem;border:1px solid #d8cdb8;border-radius:18px;background:#fffaf1;color:#402c20}
+#leasing-inquiry::backdrop{background:#182820ba}
+.leasing-inquiry-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.leasing-inquiry-heading h2,.leasing-inquiry-heading p{margin:0}
+.leasing-inquiry-heading p{margin-top:.3rem;color:#5d5446}
+.leasing-inquiry-heading button{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;font-size:1.5rem;cursor:pointer}
+.leasing-inquiry-heading button:hover{background:#f4e8d5}
+#leasing-inquiry form{display:grid;gap:.8rem;margin-top:1rem}
+#leasing-inquiry label{display:grid;gap:.3rem;font-weight:650}
+#leasing-inquiry :is(input,textarea){box-sizing:border-box;width:100%;min-width:0;border:1px solid #ae9c88;border-radius:8px;padding:.65rem;background:#fffef9;color:inherit;font:inherit;font-weight:400}
+#leasing-inquiry textarea{resize:vertical}
+#leasing-inquiry [type=submit]{justify-self:start}
+#leasing-inquiry [type=submit]:disabled{opacity:.65;cursor:wait}
+#leasing-inquiry [role=status]{margin:0}
+#leasing-inquiry [role=status]:empty{display:none}
 .listing-share summary{display:list-item;background:transparent;color:#244c43;padding:8px 0;font-weight:650}.listing-share input{max-width:100%}.listing-share [role=status]{display:block;font-size:14px}
 .booking .requirements-link{display:block;margin:10px 0;padding:0;background:transparent;color:#244c43;border:0;text-decoration:underline;text-underline-offset:3px}
 #rental-requirements{width:min(680px,94vw);max-height:85svh;overscroll-behavior:contain;padding:0 clamp(16px,3vw,32px) 24px;background:#fffaf1;color:#352c21;border:0;border-radius:18px}
@@ -117,10 +135,11 @@ body[data-page=index] .search-mast h1{align-self:center;margin:10px 0 18px;text-
 @media(max-width:550px){.calendar-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .listing-nav,.listing-neighbors{display:flex;align-items:center;gap:clamp(8px,2vw,24px)}.listing-nav{justify-content:space-between;margin:0;color:#244c43;font-weight:600}.listing-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.listing-nav a:hover{text-decoration:underline}.listing-neighbors a[rel=prev]::before{content:'‹';margin-right:4px}.listing-neighbors a[rel=next]::after{content:'›';margin-left:4px}@media(max-width:460px){.listing-nav{font-size:14px}.listing-neighbors{gap:10px}}
 
-.activity-toast{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:.75rem;max-width:calc(100vw - 2rem);box-sizing:border-box;padding:.85rem 1rem;border:1px solid #ddcec0;border-radius:16px;background:white;box-shadow:0 8px 32px #442c2026}
-.activity-toast span{padding:.55rem;background:#fbeadb;border-radius:12px}
+.activity-toast{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:100;display:flex;align-items:center;gap:.75rem;max-width:calc(100vw - 2rem);box-sizing:border-box;padding:.65rem .7rem .65rem .85rem;border:1px solid #ddcec0;border-radius:16px;background:#fffbf3;box-shadow:0 8px 32px #442c2026}
+.activity-toast-icon{display:block;flex:none;width:56px;height:56px;padding:4px;object-fit:contain;background:#f4e8d5;border-radius:12px}
 .activity-toast strong,.activity-toast small{display:block}
-.activity-toast button{align-self:flex-start;background:none;border:0;color:inherit;font-size:1.4rem;cursor:pointer}
+.activity-toast button{align-self:flex-start;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;border-radius:8px;color:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+.activity-toast button:is(:hover,:focus-visible){background:#f4e8d5}
 
 .activity-toast small{color:#79503b;font-weight:600}
 

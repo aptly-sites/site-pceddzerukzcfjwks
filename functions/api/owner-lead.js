@@ -7,13 +7,14 @@ export async function onRequestPost({request,env}){
  let body;try{if(Number(request.headers.get('content-length'))>20000)return reply('Request too large.',413);const raw=await request.text();if(raw.length>20000)return reply('Request too large.',413);body=JSON.parse(raw);}catch{return reply('Please check the form.',400);}
  if(clean(body?.website))return reply('Thank you. Your request has been received.');
  let lead;try{lead=normalizeLead(body,request);}catch(error){return reply(error instanceof Error?error.message:'Please check the form.',400);}
- const token=env.APTLY_API_TOKEN,board='tyZrwBTzKzDC2iH87';
+ const token=env.APTLY_API_TOKEN || env.APTLY_API_KEY;
+ const board='tyZrwBTzKzDC2iH87';
  try{
   if(!token||!board)throw Error('Missing configuration');
   const base='/api/board/'+encodeURIComponent(board);
   const [schema,configuration]=await Promise.all([aptly('/api/schema/'+encodeURIComponent(board),token),aptly(base+'/configuration',token)]);
   const {card,contactField}=prepareCard(fieldsFrom(schema,configuration),lead);
-  const result=await aptly('/api/contacts',token,{method:'POST',body:JSON.stringify({firstname:lead.firstName,lastname:lead.lastName,email:lead.email,...(lead.phone?{phone:[{number:lead.phone,type:'mobile'}]}:{}),contactType:'Owner'})});
+  const result=await aptly('/api/contacts',token,{method:'POST',body:JSON.stringify({firstname:lead.firstName,lastname:lead.lastName,email:lead.email,phone:[{number:lead.phone,type:'mobile'}],contactType:'Owner'})});
   const id=(result.data??result)?._id;if(!id)throw Error('Missing contact confirmation');
   card[fieldKey(contactField)]=contactField.type==='persons'?[{_id:id}]:{_id:id};
   const created=await aptly(base,token,{method:'POST',body:JSON.stringify(card)});if(!(created.data??created)?._id)throw Error('Missing lead confirmation');

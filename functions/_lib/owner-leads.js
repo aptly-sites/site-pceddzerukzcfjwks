@@ -3,7 +3,7 @@
 export const clean = (value, max = 180) => typeof value === 'string' ? value.trim().replace(/\s+/g, ' ').slice(0, max) : '';
 const norm = value => clean(String(value ?? '')).toLowerCase().replace(/[^a-z0-9]/g, '');
 export const fieldKey = field => String(field.key ?? field.uuid ?? field.id ?? '');
-const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const unwrap = value => value?.data ?? value;
 
 export function fieldsFrom(schema, configuration) {
@@ -45,7 +45,10 @@ export function normalizeLead(body, request) {
   const name = clean(body.name,140);
   const [firstName, ...rest] = name.split(' '), lastName = rest.join(' ');
   const email = clean(body.email,180).toLowerCase(), phone = clean(body.phone,40);
-  if (!firstName || !clean(body.address,280) || !clean(body.goal) || !clean(body.propertyType) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || (phone && (!/^\+?[\d\s().-]{7,40}$/.test(phone) || phone.replace(/\D/g,'').length < 7))) throw new Error('Please check your name, email and property details.');
+  if (!firstName || !clean(body.address,280) || !clean(body.goal) || !clean(body.propertyType) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Please check your name, email and property details.');
+  if (!/^\+?[\d\s().-]{7,40}$/.test(phone) || phone.replace(/\D/g,'').length < 7) {
+    throw new Error('Please enter a valid phone number.');
+  }
   let pageUrl;
   try {
     const url = new URL(body.pageUrl || request.headers.get('referer') || request.url);
@@ -70,7 +73,7 @@ export function normalizeLead(body, request) {
 }
 export function prepareCard(fields, lead) {
   const contact = findField(fields,['Owner Prospect','Owners','Owner','Owner Contact','Contact','Contacts'],['person','persons']);
-  const address = findField(fields,['Rental Property Address','Property Address']);
+  const address = findField(fields,['Rental Property Address','Property Address','Address']);
   const description = findField(fields,['Description','Lead Description','Card Description','Inquiry Details','Notes']);
   const stage = findField(fields,['Stage','Lead Stage','Status']) || fields.find(f => f.type === 'stageselect');
   if (!address || !contact || !description || !stage) throw new Error('Owner Leads requires rental address, contact, description, and stage fields.');
@@ -87,21 +90,30 @@ export function prepareCard(fields, lead) {
   const text = notes.join('\n');
   card[fieldKey(description)] = description.type === 'rich-text' ? '<p>'+escape(text).replace(/\n/g,'<br>')+'</p>' : text;
   if (lead.address && address) card[fieldKey(address)] = address.type === 'address' ? {address:lead.address,street:lead.address,formattedAddress:lead.address} : lead.address;
+  const serviceOptions = {
+    'Free rental analysis': 'Competitive Market Analysis (CMA)',
+    'Full-service property management': 'Leasing + Monthly Management Service'
+  };
+  const propertyOptions = {
+    'Single-family home': 'Single Family Home',
+    'Townhome': 'Townhouse'
+  };
   const mappings = [
-    [['Desired Management Service','Services','Service','Owner Goal','Goal','Desired Service','Service Requested'],lead.goal],
-    [['Property Status'],lead.propertyStatus], [['Property Type'],lead.propertyType], [['Bed Count','Bedrooms','Beds','Number of Bedrooms'],lead.bedrooms],
+    [['Desired Management Service','Services','Service','Owner Goal','Goal','Desired Service','Service Requested'],lead.goal,serviceOptions[lead.goal]],
+    [['Property Status'],lead.propertyStatus], [['Property Type'],lead.propertyType,propertyOptions[lead.propertyType]], [['Bed Count','Bedrooms','Beds','Number of Bedrooms'],lead.bedrooms],
     [['Bath Count','Bathrooms','Baths','Number of Bathrooms'],lead.bathrooms], [['Square Feet','Square Footage','Sq Ft'],lead.squareFeet],
-    [['Monthly Rent','Expected Monthly Rent','Market Rent','Rent'],lead.monthlyRent],
+    [['Monthly Rent','Expected Monthly Rent','Market Rent','Target Rent','Rent'],lead.monthlyRent],
     [['First Name'],lead.firstName],[['Last Name'],lead.lastName],
     [['Email','Email Address'],lead.email],[['Phone','Phone Number','Mobile Phone'],lead.phone],[['Source','Lead Source'],'Website'],
     [['Source Page','Page URL','Website Page'],lead.pageUrl],[['Form Source'],lead.formSource],
-    [['Comments','Message'],lead.comments],[['SMS Consent'],lead.smsConsent]
+    [['Comments','Message'],lead.comments],[['SMS Consent'],lead.smsConsent],[['Form Complete'],'Yes']
   ];
-  for (const [labels,value] of mappings) {
+  for (const [labels,value,alternate] of mappings) {
     if (value === undefined || value === '') continue;
     const field = findField(fields,labels);
     if (!field || card[fieldKey(field)] !== undefined) continue;
     let mapped = selectValue(field,value);
+    if (mapped === undefined && alternate) mapped = selectValue(field,alternate);
     if (mapped === undefined) {
       if (field.optional === false) throw new Error('Missing required board option: '+labels[0]);
       continue; // All unmatched details remain in Description.
