@@ -210,6 +210,23 @@ body[data-audience="owner"] :is(#owner-inquiry,.faq-search) :is(input,textarea,.
 .city-school-search select {display:block;margin-top:.25rem;padding:.5rem .75rem;border:1px solid #b9b3a4;border-radius:.5rem;background:white;font:inherit}
 
 #city-schools .school-filters input[type=search] {font:inherit;background:white;border:1px solid #b9b3a4;border-radius:.6rem;padding:.6rem .8rem;max-width:100%}
+@media (max-width: 760px) {
+  [data-rental-city] .search-mast {
+    grid-template-columns: minmax(0,1fr) clamp(48px,18vw,80px);
+    gap: 8px;
+    margin-inline: 0;
+  }
+  [data-rental-city] .search-mast h2 { margin-bottom: 12px; font-size: clamp(29px,6.5vw,43px); }
+
+  #city-schools .school-credit {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 8px 12px;
+    font-size: 14px;
+  }
+  #city-schools .school-credit a:has(img) { grid-area: 1 / 2 / span 2; }
+  #city-schools .school-credit img { width: clamp(80px,24vw,110px); }
+}
 
 body[data-audience="renter"] .guide > #how-to-rent {
   display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);

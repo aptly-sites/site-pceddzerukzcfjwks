@@ -78,3 +78,135 @@ header .login nav .resources-menu > ul {
   background: none;
   box-shadow: none;
 }
+
+.section-menu-label { display: none; }
+
+@media (max-width: 760px) {
+  body > header:has(> .login) {
+    top: max(8px, env(safe-area-inset-top));
+    right: 0;
+    left: 0;
+    width: calc(100% - 24px);
+    height: auto;
+    min-height: 60px;
+    padding: 6px 12px;
+    grid-template: auto / minmax(0, 1fr) auto;
+    gap: 8px;
+    background: #626455;
+  }
+
+  body > header > .brand {
+    min-width: 0;
+    gap: 6px;
+    color: white;
+    font: 600 clamp(17px, 5.2vw, 21px)/1.1 Nunito, sans-serif;
+  }
+
+  body > header > .brand img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+
+  body > header > .login {
+    position: static;
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  body > header > .login > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 13px;
+    color: #fff6e8;
+    background: #244c43;
+    border-radius: 30px;
+    font: 650 16px/1.2 system-ui, sans-serif;
+    list-style: none;
+  }
+
+  body > header > .login > summary::-webkit-details-marker { display: none; }
+  body > header > .login > summary::after {
+    content: "";
+    width: .42em;
+    height: .42em;
+    margin: -.2em 0 0;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  body > header > .login[open] > summary::after { transform: rotate(225deg); }
+
+  body > header > .login > div {
+    position: absolute;
+    inset: calc(100% + 6px) 0 auto auto;
+    width: min(250px, 100%);
+    max-height: calc(100dvh - 86px - env(safe-area-inset-top));
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    border: 1px solid #d8ccb6;
+    border-radius: 16px;
+    background: #fff6e8;
+    color: #244c43;
+    box-shadow: 0 8px 24px #30251c29;
+  }
+
+  body > header > .login > div nav {
+    position: static;
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    transform: none;
+    white-space: normal;
+  }
+
+  body > header > .login > div a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 9px;
+    color: #244c43;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  body > header > .login > div > nav + a,
+  body > header > .login [data-section-menu] { border-top: 1px solid #dfd1bc; }
+
+  body > header > .login [data-section-menu] {
+    position: static;
+    margin-top: 4px;
+  }
+
+  body > header > .login [data-section-menu] > summary {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: transparent;
+    color: #244c43;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  body > header > .login [data-section-menu] > summary::after { content: none; }
+  body > header > .login [data-section-menu] img { width: 22px; height: 28px; animation: none; }
+  body > header > .login [data-section-menu] .section-menu-label { display: inline; }
+  body > header > .login [data-section-menu] nav {
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin-left: 17px;
+    padding-left: 5px;
+    border-left: 1px solid #dfd1bc;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}

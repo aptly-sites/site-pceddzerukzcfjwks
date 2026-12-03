@@ -174,3 +174,49 @@ header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) inv
 .rent-bars i {flex:1;background:#858574}
 .rent-track {position:relative;height:5px;background:#244c43;margin:.4rem 0 1rem}
 .rent-thumb {width:18px;height:18px;top:50%;border:2px solid #244c43;background:white;border-radius:50%;cursor:ew-resize;box-sizing:border-box}
+
+.map-actions { display: contents; }
+
+@media (max-width: 760px) {
+  .map-filters {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+    align-items: stretch;
+    padding: 12px;
+  }
+  .map-filters > :is(div,label) { grid-column: 1/-1; min-width: 0; }
+  .map-filters > button.rental-trigger {
+    grid-column: auto;
+    justify-self: stretch;
+    min-width: 0;
+    width: 100%;
+    padding: 8px 6px;
+    font-size: 14px;
+    white-space: normal;
+  }
+  .map-filters > button:not(.rental-trigger) { width: 100%; }
+  .map-filters > button, .map-filters input[type=search] { min-height: 44px; }
+  .map-filters input[type=search] { font-size: 16px; }
+
+  .map-actions { display: grid; gap: 8px; margin-bottom: 10px; }
+  .map-actions .affordability-trigger, .map-actions .map-expansion { position: static; transform: none; }
+  .map-actions .affordability-trigger { min-height: 44px; border-radius: 12px; box-shadow: none; }
+  .map-actions .map-expansion .cta { border-radius: 12px; white-space: normal; }
+  .map-stage > .map { border-radius: 14px; }
+
+  .school-filters {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: end;
+    gap: 10px;
+  }
+  .school-filters > :is(label,span,button) { grid-column: 1/-1; }
+  .school-filters > :is(label,.school-select) { min-width: 0; }
+  .school-filters input[type=search] { width: 100%; min-height: 44px; font-size: 16px; }
+  .school-filters .school-select button { min-height: 52px; gap: 4px; padding: 7px; font-size: 14px; line-height: 1.25; }
+  .school-filters .school-select button svg { flex: none; }
+  .school-filters > button { min-height: 44px; }
+  .school-pager:not([hidden]) { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; font-size: 13px; }
+  .school-pager button { min-height: 44px; padding: 5px; }
+  .school-pager span { white-space: nowrap; }
+}

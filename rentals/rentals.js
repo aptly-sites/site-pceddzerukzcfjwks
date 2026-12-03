@@ -379,12 +379,12 @@ function search(allHomes){
  }
  const heading=el(citySearch?'h2':'h1'), filters=el('div','','filters map-filters'),count=el('p','','result-count');
  count.setAttribute('role','status');
- const stage=el('section','','map-stage'), box=el('div','','map'),deck=el('div','','arc-deck');
+ const stage=el('section','','map-stage'), mapActions=el('div','','map-actions'),box=el('div','','map'),deck=el('div','','arc-deck');
  box.setAttribute('aria-label','Rental map');deck.setAttribute('aria-label','Rental previews');
  const controls=el('div','','arc-controls'),position=el('span');
  const previous=button('‹',()=>select(active-1)),next=button('›',()=>select(active+1));
  previous.setAttribute('aria-label','Previous home');next.setAttribute('aria-label','Next home');
- controls.append(previous,position,next);stage.append(box,deck,controls);
+ controls.append(previous,position,next);stage.append(mapActions,box,deck,controls);
  const mast=el('div','','search-mast'),seeker=new Image();
  seeker.src=new URL('home-seeker.webp', rentalDetailUrl).href;seeker.alt='';
  mast.append(heading,seeker);
@@ -479,13 +479,13 @@ function search(allHomes){
    else values[key]=value;
    render();
  },clear,homes,!!citySearch);
- addAffordabilityCalculator(stage,price=>{values.min='';values.price=String(price);render()});
+ addAffordabilityCalculator(mapActions,price=>{values.min='';values.price=String(price);render()});
  const expand=citySearch?link('Expand your search','rentals/index.html','cta'):button('Expand your search',clear,'cta');
  const hiddenCount=el('span');
  expand.append(hiddenCount);
  const expansion=el('div','','map-expansion');
  expansion.hidden=true;
- expansion.append(expand);stage.append(expansion);
+ expansion.append(expand);mapActions.append(expansion);
  function updateExpansion(){
    const visible=map?markers.filter(marker=>map.getBounds().contains(marker.getLatLng())).length:results.length;
    const hidden=allHomes.length-visible;
@@ -519,6 +519,8 @@ const schoolDirectory=document.querySelector('#school-directory');
 if(schoolDirectory){
  const host=document.querySelector('#city-schools');
  const widget=nearbySchools(null,JSON.parse(schoolDirectory.textContent));
+ const resources=host.querySelector('[data-school-resources]');
+ if(resources)widget.append(resources);
  widget.id=host.id;host.replaceWith(widget);
 }
 if (!citySearch) {

@@ -19,10 +19,37 @@
     }
   }, true);
 
+  const sectionMenu = document.querySelector('[data-section-menu]');
+  const compact = matchMedia('(max-width:760px)');
+  if (sectionMenu) {
+    const desktopPosition = document.createComment('Section menu position');
+    sectionMenu.before(desktopPosition);
+    const menuPanel = login.querySelector(':scope > div');
+
+    function placeSectionMenu() {
+      sectionMenu.open = false;
+      if (compact.matches) menuPanel.append(sectionMenu);
+      else desktopPosition.after(sectionMenu);
+      sectionMenu.hidden = !compact.matches && window.scrollY < 80;
+    }
+
+    placeSectionMenu();
+    compact.addEventListener('change', placeSectionMenu);
+    login.addEventListener('toggle', () => {
+      if (!login.open && login.contains(sectionMenu)) sectionMenu.open = false;
+    });
+    sectionMenu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && sectionMenu.open && login.open) {
+        event.stopPropagation();
+        sectionMenu.open = false;
+        sectionMenu.querySelector('summary').focus();
+      }
+    });
+  }
+
   if (!document.body.hasAttribute('data-shared-navigation')) return;
 
   const nav = resources.closest('nav');
-  const compact = matchMedia('(max-width:760px)');
   const loginTrigger = login.querySelector('summary');
   function arrangeNavigation() {
     login.open = false;

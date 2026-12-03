@@ -4,13 +4,17 @@
 
   const menu = document.createElement('details');
   menu.className = 'city-cactus';
+  menu.setAttribute('data-section-menu', '');
   const trigger = document.createElement('summary');
   trigger.setAttribute('aria-label', 'Jump to a page section');
   trigger.title = 'Jump to a section';
   const cactus = new Image();
   cactus.src = new URL('../public/preview/jump-cactus.webp', document.currentScript.src).href;
   cactus.alt = '';
-  trigger.append(cactus);
+  const caption = document.createElement('span');
+  caption.className = 'section-menu-label';
+  caption.textContent = 'Jump to a section';
+  trigger.append(cactus, caption);
 
   const nav = document.createElement('nav');
   nav.setAttribute('aria-label', 'City page sections');
@@ -34,7 +38,7 @@
   menu.append(trigger, nav);
   document.body.append(menu);
   function updateVisibility() {
-    menu.hidden = window.scrollY < 80;
+    menu.hidden = !menu.closest('.login') && window.scrollY < 80;
     if (menu.hidden) menu.open = false;
   }
   updateVisibility();

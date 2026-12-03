@@ -180,9 +180,9 @@ body:not(.static) :is(#history,#services,#remote-owners).scene{grid-template-row
 .city-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,27%);gap:clamp(10px,1.4vw,22px);align-items:start}
 .city-photos{position:static;display:grid;margin:0;gap:7px}
 .city-photo{position:relative;display:flex;align-items:center;justify-content:space-between;isolation:isolate;overflow:hidden;min-height:44px;height:clamp(46px,4.4vw,82px);padding:0 10px;border-radius:9px;text-decoration:none;color:white;font:650 clamp(14px,1.4vw,21px)/1.1 "Bricolage Grotesque",sans-serif}
-.city-photo img,.city-photo:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.city-photo:after{content:"";z-index:-1;background:linear-gradient(90deg,#15291fe0,#15291f66)}.city-photo i{font-style:normal}.city-photo:focus-visible{outline:3px solid #97492e;outline-offset:2px}.photo-credits{font-size:12px;margin-top:8px}
+.city-photo img,.city-photo:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.city-photo:after{content:"";z-index:-1;background:linear-gradient(90deg,#15291fe0,#15291fac 48%,#15291f33 78%,#15291f99)}.city-photo i{font-style:normal}.city-photo:focus-visible{outline:3px solid #97492e;outline-offset:2px}
 @media(max-width:1000px) and (min-width:701px){.valley-inner{grid-template-columns:30% 70%}.valley-columns{padding-right:2vw}}
-@media(max-width:700px){.valley-inner{grid-template-columns:38% 62%}.city-layout,.photo-credits{grid-column:1/-1}.city-layout{grid-template-columns:1fr}.city-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.city-photo{height:62px}}
+@media(max-width:700px){.valley-inner{grid-template-columns:38% 62%}.city-layout{grid-column:1/-1}.city-layout{grid-template-columns:1fr}.city-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.city-photo{height:62px}}
 
 #west-title{grid-column:1/-1;grid-row:1;width:100%;max-width:none;box-sizing:border-box;margin:0;padding:clamp(90px,10svh,130px) 3vw clamp(16px,2vw,30px);font-size:clamp(42px,9.35vw,190px);line-height:1}
 .valley-inner{align-content:start}
@@ -200,7 +200,7 @@ body:not(.static) :is(#history,#services,#remote-owners).scene{grid-template-row
  .map-surface{grid-column:2;aspect-ratio:900/660}
  .city-photos{grid-column:3;grid-template-rows:repeat(5,minmax(0,1fr));width:100%;margin:0}
  .city-photo{height:auto;min-height:0}
- .area-map figcaption{grid-column:2;grid-row:3}.photo-credits{grid-column:3;grid-row:3}
+ .area-map figcaption{grid-column:2;grid-row:3}
 }
 </style><style>
 .jump-cactus{position:fixed;z-index:1000;bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));color:#452a1e}
@@ -306,7 +306,64 @@ body:not(.static) .guide-entry .valley-guide{transform:perspective(1400px) rotat
 }
 header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) invert(1)}
 </style><script src="public/preview/listing-photo.js"></script><link rel="canonical" href="/">
-<link rel="stylesheet" href="/public/site-navigation.css"></head><body class="static"><header><a class="brand" href="#valley" aria-label="H&amp;H Management home"><img src="HH logo icon.svg" alt=""><span>Management</span></a><nav aria-label="Primary navigation"><a href="owners/index.html">Owners</a><a href="residents/index.html">Residents</a><a href="rentals/index.html">Rentals</a><details class="resources-menu"><summary>Resources</summary><ul><li><a href="/owners/#calculators">Owner Resources</a></li><li><a href="/blog/">Blog</a></li></ul></details><a href="/about/">Our Team</a></nav><details class="login"><summary>Login</summary><div><a href="https://werentaz.rentvine.com/portals/owner/">Owner Portal</a><a href="https://werentaz.rentvine.com/portals/resident/">Resident Portal</a></div></details><script defer src="/public/site-navigation.js"></script></header><main><div class="stage">
+<style>
+@media (max-width: 760px) {
+  .static .stage { display: flow-root; }
+  #remote-owners .analysis-link { max-width: 100%; white-space: normal; }
+}
+@media (orientation: portrait) and (max-width: 760px) {
+  body:not(.static) #valley {
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: clamp(80px, 12svh, 115px);
+  }
+  body:not(.static) #valley h1 { font-size: clamp(40px, 12vw, 76px); }
+  body:not(.static) #valley .hero-media { height: 100%; max-height: 80vw; }
+  body:not(.static) .statement h2 { font-size: clamp(36px, 10vw, 72px); }
+
+  body:not(.static) :is(#owners,#history,#services,#remote-owners).scene {
+    top: calc(77px + env(safe-area-inset-top));
+    bottom: clamp(12px, 3svh, 28px);
+    width: min(calc(100% - 24px), 36rem);
+    grid-template-rows: minmax(65px, 1fr) auto;
+    align-content: stretch;
+  }
+  body:not(.static) :is(#owners,#history,#services,#remote-owners).scene > .art {
+    object-position: center;
+    padding: 8px 12px 0;
+    transform: none;
+  }
+  body:not(.static) :is(#owners,#history,#services,#remote-owners).scene > .copy {
+    padding: 8px clamp(12px, 4vw, 26px) clamp(14px, 2.5svh, 24px);
+  }
+  body:not(.static) :is(#owners,#history,#services,#remote-owners).scene > .copy h2 {
+    margin: 0 auto clamp(10px, 2svh, 20px);
+    font-size: clamp(28px, 8vw, 45px);
+    line-height: 1.04;
+  }
+  body:not(.static) .scene .copy :is(p, .history-years, .service-benefits),
+  body:not(.static) :is(#history,#remote-owners).scene .copy p {
+    font-size: clamp(15px, 3.9vw, 18px);
+    line-height: 1.35;
+  }
+  body:not(.static) #history .copy p { margin-top: 9px; padding-top: 8px; }
+  body:not(.static) .history-years { --tab: clamp(58px, 19cqw, 90px); --rail: 17px; }
+  body:not(.static) .history-years li { padding-block: 3px; }
+  body:not(.static) .history-years strong { font-size: clamp(13px, 3.3vw, 17px); }
+  body:not(.static) #remote-owners .analysis-link { margin-top: 10px; }
+}
+@media (orientation: portrait) and (max-width: 360px) {
+  body:not(.static) .scene .history-years li { display: block; }
+  body:not(.static) .scene .history-years li::before,
+  body:not(.static) .scene .history-years li::after { display: none; }
+  body:not(.static) .scene .history-years strong {
+    display: inline-block;
+    margin-right: .4em;
+    padding: 0 .35em;
+    border-radius: 4px;
+    background: #faecd6;
+  }
+}
+</style><link rel="stylesheet" href="/public/site-navigation.css"></head><body class="static"><header><a class="brand" href="#valley" aria-label="H&amp;H Management home"><img src="HH logo icon.svg" alt=""><span>Management</span></a><nav aria-label="Primary navigation"><a href="owners/index.html">Owners</a><a href="residents/index.html">Residents</a><a href="rentals/index.html">Rentals</a><details class="resources-menu"><summary>Resources</summary><ul><li><a href="/owners/#calculators">Owner Resources</a></li><li><a href="/blog/">Blog</a></li></ul></details><a href="/about/">Our Team</a></nav><details class="login"><summary>Login</summary><div><a href="https://werentaz.rentvine.com/portals/owner/">Owner Portal</a><a href="https://werentaz.rentvine.com/portals/resident/">Resident Portal</a></div></details><script defer src="/public/site-navigation.js"></script></header><main><div class="stage">
 <section id="valley" class="scene"><div class="hero-media"><img class="art" src="public/preview/visitor-greeting.webp" alt="The five H&amp;H teammates gathered in the Phoenix desert"><video class="team-film" muted loop playsinline preload="none" aria-hidden="true" poster="public/preview/visitor-greeting.webp" data-src="public/preview/visitor-greeting.mp4"></video></div><div class="copy"><h1>We keep<br>homes happy.</h1><p>Caring for Valley rental homes and the people in them since 1977.</p><div class="hero-actions"><a class="analysis-link" href="owners/index.html#owner-consultation">Get a free rental analysis</a><a class="analysis-link" href="rentals/index.html">Find your next home</a></div></div></section>
 <svg class="swirl" aria-hidden="true" viewBox="0 0 1000 700" preserveAspectRatio="none"><path id="stroke" d="M-57.13,629.83 c187.47,12.44,600.84,24.41,931.3,2.74c252.57-16.56,485.46,5.05,449.45-83.59c-13.59-33.45-521.46-57.81-753.14-56.18 c-191.44,1.34-589.4,29.38-591.17,45.22c-1.77,15.78,342.4,40.84,574.98,45.22c375.93,7.08,511.08-23.08,574.98-37 c28.86-6.28,223.87-30.24,202.64-71.98c-16.8-33.02-204.62-70.15-692.58-106.15c-171.23-12.63-422.21-27.5-560.82-4.73 C56.44,367,2.9,396.52,13.16,412.88c21.88,34.88,469.45,28.45,719.29,23.74c323.25-6.1,420.44-33.95,493.52-60.37 c21.14-7.65,119.91-27.94,101.7-65.69c-34.87-72.29-463.53-119.3-809.83-97.29c-233.92,14.87-518.61,43.21-502.7,62.98 c10.98,13.66,197.66,28.78,652.52,30.19c273.33,0.85,383.73-0.68,506.14-28.78c35.92-8.24,166.02-38.1,161.97-75.36 c-7.28-66.94-444.6-132.17-826.02-123.32C282.06,84.26,4.16,96.62,8.21,144.57c8.1,60.29,500.23,22.2,635.16,22.1 c408.55-0.3,502.27-47.46,538.54-57.55c46.45-12.92,131.27-43.78,118.32-61.58c-25.97-35.69-385.95-24.78-624.46-24.75 c-195.46,0.02-458.66-2.97-691.31,8.91" fill="none" stroke="#97492e" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"/></svg>
 <section class="statement" id="intro"><h2>Old school service. Modern tools.</h2></section>
@@ -337,10 +394,10 @@ header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) inv
 
 </div></main><div class="market-intro"><p>At home in the West Valley.</p></div><div class="rental-handoff"><div class="guide-entry"><section class="valley-guide" id="west-valley" aria-labelledby="west-title"><div class="valley-inner"><h2 id="west-title">We know these streets.</h2><div class="sign-pin"><img class="sign-art" src="public/preview/west-valley-sign.webp" alt="H&amp;H team member standing beside a West Valley signpost"></div><div class="valley-columns"><div class="city-layout"><figure class="area-map"><div class="map-surface"><img src="public/preview/west-valley-map.webp" alt="Street and terrain map of the Phoenix West Valley"><a class="map-pin" style="left:25.593%;top:32.210%" href="surprise-property-management.html" aria-label="Explore Surprise"><span>Surprise</span></a>
 <a class="map-pin" style="left:61.829%;top:54.304%" href="peoria-property-management.html" aria-label="Explore Peoria"><span>Peoria</span></a>
-<a class="map-pin" style="left:76.101%;top:73.343%" href="locations/glendale.html" aria-label="Explore Glendale"><span>Glendale</span></a>
+<a class="map-pin" style="left:76.101%;top:73.343%" href="/glendale-property-management" aria-label="Explore Glendale"><span>Glendale</span></a>
 <a class="map-pin" style="left:37.616%;top:39.530%" href="locations/el-mirage.html" aria-label="Explore El Mirage"><span>El Mirage</span></a>
 <a class="map-pin" style="left:52.277%;top:46.623%" href="sun-city-property-management.html" aria-label="Explore Sun City"><span>Sun City</span></a>
-</div><figcaption><details><summary>Map credits</summary>Sources: Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), (c) OpenStreetMap contributors, and the GIS User Community</details></figcaption></figure><nav class="city-photos" aria-label="City landing pages"><a class="city-photo" href="surprise-property-management.html"><img src="public/preview/cities/surprise.webp" alt="" loading="lazy"><span>Surprise</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="locations/el-mirage.html"><img src="public/preview/cities/el-mirage.webp" alt="" loading="lazy"><span>El Mirage</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="sun-city-property-management.html"><img src="public/preview/cities/sun-city.webp" alt="" loading="lazy"><span>Sun City</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="peoria-property-management.html"><img src="public/preview/cities/peoria.webp" alt="" loading="lazy"><span>Peoria</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="locations/glendale.html"><img src="public/preview/cities/glendale.webp" alt="" loading="lazy"><span>Glendale</span><i aria-hidden="true">↗</i></a></nav></div><p><a href="homes-for-rent-surprise-az">Browse homes for rent in Surprise</a></p><details class="photo-credits"><summary>City photo credits</summary><a href="https://commons.wikimedia.org/wiki/File:Surprise_Lake_Sign_by_Gage_Skidmore.jpg">Surprise photograph</a> by Gage Skidmore · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:El_Mirage-2.JPG">El Mirage photograph</a> by Marine 69-71 · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Sun_City-Sun_City_DEVCO_Model_-1-1959.JPG">Sun City photograph</a> by Marine 69-71 · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Peoria_High_School,_Old_Main_Building.jpg">Peoria photograph</a> by User:Ceemo · <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a><br><a href="https://commons.wikimedia.org/wiki/File:Glendale-Downtown_Glendale.jpg">Glendale photograph</a> by Tony the Marine (talk) · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a><br>Photos cropped for display.</details></div></div></section></div><section id="rental-homes" class="rental-panel" aria-labelledby="rental-heading"><div class="rental-intro"><img class="rental-guide" src="public/preview/rental-guide.webp" alt="H&amp;H team member beside a wooden For Rent sign" loading="lazy"><h2 id="rental-heading">Find your next home.</h2><a class="analysis-link" href="rentals/index.html">Browse available rentals</a></div><div class="rental-wall"></div></section></div><script defer src="public/preview/rental-wall.js"></script><section id="fifty-years"  class="fifty"><h2 aria-label="50 years"><span aria-hidden="true" class="fifty-track" style="--start:70dvh"><span class="fifty-letter">5</span></span><span aria-hidden="true" class="fifty-track" style="--start:40dvh"><span class="fifty-letter">0</span></span><span aria-hidden="true" class="fifty-track" style="--start:15dvh"><span class="fifty-letter">y</span></span><span aria-hidden="true" class="fifty-track" style="--start:50dvh"><span class="fifty-letter">e</span></span><span aria-hidden="true" class="fifty-track" style="--start:90dvh"><span class="fifty-letter">a</span></span><span aria-hidden="true" class="fifty-track" style="--start:60dvh"><span class="fifty-letter">r</span></span><span aria-hidden="true" class="fifty-track" style="--start:70dvh"><span class="fifty-letter">s</span></span></h2><div class="fifty-copy"><h3>we're still taking calls.</h3><p>Find out what your home should rent for and what it's like to work with a manager who plans to be here for the next fifty.</p><a class="analysis-link" href="owners/index.html#owner-consultation">Get a free rental analysis</a><p class="call">Or call <a href="tel:8773189946">877-318-9946</a>. A real person will answer.</p></div></section><footer class="hh-footer" id="site-footer"><div class="foot-head"><div><a class="foot-logo" href="#valley" aria-label="H&amp;H Management home"><img src="HH logo icon.svg" alt=""><span>Management</span></a><p class="foot-tag">We keep homes happy.</p></div><div><h2>Phoenix’s West Valley</h2><p>Caring for Valley rental homes since 1977.</p><a href="tel:8773189946">877-318-9946</a></div></div><nav class="foot-links" aria-label="Footer directory"><div><h2>Owners</h2><a href="owners/index.html">Property Management</a><a href="owners/index.html#owner-consultation">Free Rental Analysis</a><a href="owners/index.html#calculators">Owner Resources</a><a href="owners/index.html#owner-faq">Owner FAQs</a><a href="https://werentaz.rentvine.com/portals/owner/">Owner Portal</a></div><div><h2>Residents</h2><a href="rentals/index.html">Find a Home</a><a href="residents/index.html#library">Resident Resources</a><a href="residents/index.html#applicants">Application Criteria</a><a href="residents/index.html#maintenance">Maintenance</a><a href="https://werentaz.rentvine.com/portals/resident/">Resident Portal</a></div><div><h2>Our Company</h2><a href="/about/">Our Team</a><a href="#history">Our History</a><button type="button" data-planned>Contact Us</button></div><div><h2>Service Area</h2><a href="surprise-property-management.html">Surprise</a><a href="locations/el-mirage.html">El Mirage</a><a href="sun-city-property-management.html">Sun City</a><a href="peoria-property-management.html">Peoria</a><a href="locations/glendale.html">Glendale</a></div></nav><div class="foot-base"><div class="foot-marks"><a href="https://www.narpm.org/"><img src="public/brand/narpm-white.png" width="132" height="66" loading="lazy" alt="National Association of Residential Property Managers"></a><div class="foot-eho"><svg viewBox="0 0 64 55" width="44" height="38" aria-hidden="true"><path d="M4 26 32 4l28 22M12 21v29h40V21M23 29h18M23 38h18" fill="none" stroke="currentColor" stroke-width="5"/></svg><span>Equal Housing<br>Opportunity</span></div></div><nav class="foot-info" aria-label="Site information"><button type="button" data-planned>Sitemap</button><button type="button" data-planned>Privacy Policy</button><button type="button" data-planned>Terms of Service</button><a href="https://www.getaptly.com/websites">Website designed by Aptly</a></nav></div><dialog aria-labelledby="planned-title"><h2 id="planned-title"></h2><p>This page is planned for the new H&amp;H website.</p><form method="dialog"><button>Close</button></form></dialog></footer>
+</div><figcaption><details><summary>Map credits</summary>Sources: Esri, HERE, Garmin, Intermap, increment P Corp., GEBCO, USGS, FAO, NPS, NRCAN, GeoBase, IGN, Kadaster NL, Ordnance Survey, Esri Japan, METI, Esri China (Hong Kong), (c) OpenStreetMap contributors, and the GIS User Community</details></figcaption></figure><nav class="city-photos" aria-label="City landing pages"><a class="city-photo" href="surprise-property-management.html"><img src="public/preview/cities/surprise-postcard-small.webp" alt="" loading="lazy"><span>Surprise</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="locations/el-mirage.html"><img src="public/preview/cities/el-mirage-postcard-small.webp" alt="" loading="lazy"><span>El Mirage</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="sun-city-property-management.html"><img src="public/preview/cities/sun-city-postcard-small.webp" alt="" loading="lazy"><span>Sun City</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="peoria-property-management.html"><img src="public/preview/cities/peoria-postcard-small.webp" alt="" loading="lazy"><span>Peoria</span><i aria-hidden="true">↗</i></a><a class="city-photo" href="/glendale-property-management"><img src="public/preview/cities/glendale-postcard-small.webp" alt="" loading="lazy"><span>Glendale</span><i aria-hidden="true">↗</i></a></nav></div><p><a href="homes-for-rent-surprise-az">Browse homes for rent in Surprise</a></p></div></div></section></div><section id="rental-homes" class="rental-panel" aria-labelledby="rental-heading"><div class="rental-intro"><img class="rental-guide" src="public/preview/rental-guide.webp" alt="H&amp;H team member beside a wooden For Rent sign" loading="lazy"><h2 id="rental-heading">Find your next home.</h2><a class="analysis-link" href="rentals/index.html">Browse available rentals</a></div><div class="rental-wall"></div></section></div><script defer src="public/preview/rental-wall.js"></script><section id="fifty-years"  class="fifty"><h2 aria-label="50 years"><span aria-hidden="true" class="fifty-track" style="--start:70dvh"><span class="fifty-letter">5</span></span><span aria-hidden="true" class="fifty-track" style="--start:40dvh"><span class="fifty-letter">0</span></span><span aria-hidden="true" class="fifty-track" style="--start:15dvh"><span class="fifty-letter">y</span></span><span aria-hidden="true" class="fifty-track" style="--start:50dvh"><span class="fifty-letter">e</span></span><span aria-hidden="true" class="fifty-track" style="--start:90dvh"><span class="fifty-letter">a</span></span><span aria-hidden="true" class="fifty-track" style="--start:60dvh"><span class="fifty-letter">r</span></span><span aria-hidden="true" class="fifty-track" style="--start:70dvh"><span class="fifty-letter">s</span></span></h2><div class="fifty-copy"><h3>we're still taking calls.</h3><p>Find out what your home should rent for and what it's like to work with a manager who plans to be here for the next fifty.</p><a class="analysis-link" href="owners/index.html#owner-consultation">Get a free rental analysis</a><p class="call">Or call <a href="tel:8773189946">877-318-9946</a>. A real person will answer.</p></div></section><footer class="hh-footer" id="site-footer"><div class="foot-head"><div><a class="foot-logo" href="#valley" aria-label="H&amp;H Management home"><img src="HH logo icon.svg" alt=""><span>Management</span></a><p class="foot-tag">We keep homes happy.</p></div><div><h2>Phoenix’s West Valley</h2><p>Caring for Valley rental homes since 1977.</p><a href="tel:8773189946">877-318-9946</a></div></div><nav class="foot-links" aria-label="Footer directory"><div><h2>Owners</h2><a href="owners/index.html">Property Management</a><a href="owners/index.html#owner-consultation">Free Rental Analysis</a><a href="owners/index.html#calculators">Owner Resources</a><a href="owners/index.html#owner-faq">Owner FAQs</a><a href="https://werentaz.rentvine.com/portals/owner/">Owner Portal</a></div><div><h2>Residents</h2><a href="rentals/index.html">Find a Home</a><a href="residents/index.html#library">Resident Resources</a><a href="residents/index.html#applicants">Application Criteria</a><a href="residents/index.html#maintenance">Maintenance</a><a href="https://werentaz.rentvine.com/portals/resident/">Resident Portal</a></div><div><h2>Our Company</h2><a href="/about/">Our Team</a><a href="#history">Our History</a><button type="button" data-planned>Contact Us</button></div><div><h2>Service Area</h2><a href="surprise-property-management.html">Surprise</a><a href="locations/el-mirage.html">El Mirage</a><a href="sun-city-property-management.html">Sun City</a><a href="peoria-property-management.html">Peoria</a><a href="/glendale-property-management">Glendale</a></div></nav><div class="foot-base"><div class="foot-marks"><a href="https://www.narpm.org/"><img src="public/brand/narpm-white.png" width="132" height="66" loading="lazy" alt="National Association of Residential Property Managers"></a><div class="foot-eho"><svg viewBox="0 0 64 55" width="44" height="38" aria-hidden="true"><path d="M4 26 32 4l28 22M12 21v29h40V21M23 29h18M23 38h18" fill="none" stroke="currentColor" stroke-width="5"/></svg><span>Equal Housing<br>Opportunity</span></div></div><nav class="foot-info" aria-label="Site information"><button type="button" data-planned>Sitemap</button><button type="button" data-planned>Privacy Policy</button><button type="button" data-planned>Terms of Service</button><a href="https://www.getaptly.com/websites">Website designed by Aptly</a></nav></div><dialog aria-labelledby="planned-title"><h2 id="planned-title"></h2><p>This page is planned for the new H&amp;H website.</p><form method="dialog"><button>Close</button></form></dialog></footer>
 <script>
 const footer=document.querySelector('.hh-footer');
 footer.addEventListener('click',event=>{
@@ -429,14 +486,37 @@ function paint(){
  guide.style.setProperty('--zone-inner',1/(1-.02*bend));
 
 }
+const compactPortrait=matchMedia('(orientation: portrait) and (max-width: 760px)');
+
+function showStaticHome(){
+ document.body.classList.add('static');
+ wipes.forEach(wipe=>{if(wipe)wipe.svg.style.visibility='hidden'});
+ main.style.height='';
+ statement.removeAttribute('style');
+ hero.inert=false;
+ cards.forEach(card=>{
+  card.removeAttribute('aria-hidden');
+  card.style.visibility='';
+  card.style.transform='';
+  card.style.scale='';
+  card.inert=false;
+ });
+}
+
 function layout(){
  selectHeroRoutes();
- const simple=reduced.matches||innerHeight<510||(innerWidth<400&&innerHeight<720);
- document.body.classList.toggle('static',simple);
- const cardsOverflow=!simple&&innerWidth<=1200&&cards.some(card=>card.scrollHeight>card.clientHeight+2);
- if(cardsOverflow)document.body.classList.add('static');
- if(simple||cardsOverflow){wipes.forEach(w=>{if(w)w.svg.style.visibility='hidden';});main.style.height='';statement.removeAttribute('style');hero.inert=false;cards.forEach(c=>{c.removeAttribute('aria-hidden');c.style.visibility='';c.style.transform='';c.style.scale='';c.inert=false;});return;}
- height=stage.clientHeight;main.style.height=(1.20+landingStops[landingStops.length-1])*height+'px';paint();
+ if(reduced.matches){showStaticHome();return;}
+
+ document.body.classList.remove('static');
+ // Measure the pinned stage rather than the viewport that changes with mobile browser chrome.
+ const stageHeight=stage.clientHeight;
+ const shortLandscape=!compactPortrait.matches&&stageHeight<510;
+ const contentOverflows=innerWidth<=1200&&[hero,...cards].some(scene=>scene.scrollHeight>scene.clientHeight+2);
+ if(!stageHeight||shortLandscape||contentOverflows){showStaticHome();return;}
+
+ height=stageHeight;
+ main.style.height=(1.20+landingStops[landingStops.length-1])*height+'px';
+ paint();
 }
 function go(hash,smooth){
  const id=hash.slice(1)||'valley';
@@ -460,7 +540,7 @@ reduced.addEventListener('change',updateFilm);document.addEventListener('visibil
 </script><script>
 const login=document.querySelector('.login');
 const primaryNav=document.querySelector('header nav');
-const compactNav=matchMedia('(max-width:700px)');
+const compactNav=matchMedia('(max-width:760px)');
 function arrangeNavigation(){
  login.open=false;
  login.querySelector('summary').textContent=compactNav.matches?'More':'Login';
@@ -472,9 +552,9 @@ compactNav.addEventListener('change',arrangeNavigation);
 login.addEventListener('click',event=>{if(event.target.closest('a'))login.open=false;});
 document.addEventListener('click',event=>{if(!login.contains(event.target))login.open=false;});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&login.open){login.open=false;login.querySelector('summary').focus();}});
-</script><details class="jump-cactus" hidden><summary aria-label="Jump to a homepage section" title="Jump to a section"><img src="public/preview/jump-cactus.webp" alt=""></summary><nav aria-label="Homepage sections"><a href="#valley">Back to top</a><a href="#intro">Old school service</a><a href="#owners">The problem</a><a href="#history">Our history</a><a href="#services">What you get</a><a href="#remote-owners">Owners who live elsewhere</a><a href="#west-valley">We know these streets</a><a href="#rental-homes">Rental homes</a><a href="#fifty-years">50 years</a><a href="#site-footer">Footer</a></nav></details><script>
+</script><details class="jump-cactus" data-section-menu hidden><summary aria-label="Jump to a homepage section" title="Jump to a section"><img src="public/preview/jump-cactus.webp" alt=""><span class="section-menu-label">Jump to a section</span></summary><nav aria-label="Homepage sections"><a href="#valley">Back to top</a><a href="#intro">Old school service</a><a href="#owners">The problem</a><a href="#history">Our history</a><a href="#services">What you get</a><a href="#remote-owners">Owners who live elsewhere</a><a href="#west-valley">We know these streets</a><a href="#rental-homes">Rental homes</a><a href="#fifty-years">50 years</a><a href="#site-footer">Footer</a></nav></details><script>
 const jumper=document.querySelector('.jump-cactus');
-function showJumper(){jumper.hidden=scrollY<80;if(jumper.hidden)jumper.open=false;}
+function showJumper(){jumper.hidden=!jumper.closest('.login')&&scrollY<80;if(jumper.hidden)jumper.open=false;}
 addEventListener('scroll',showJumper,{passive:true});
 showJumper();
 document.addEventListener('click',e=>{if(!jumper.contains(e.target)||e.target.closest('.jump-cactus a'))jumper.open=false;});
