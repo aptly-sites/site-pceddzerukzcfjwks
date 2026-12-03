@@ -1,0 +1,12 @@
+/locations/sun-city.html /sun-city-property-management 301
+/locations/sun-city /sun-city-property-management 301
+/locations/peoria.html /peoria-property-management 301
+/locations/peoria /peoria-property-management 301
+/locations/surprise.html /surprise-property-management 301
+/locations/surprise /surprise-property-management 301
+/property-management-surprise-az /surprise-property-management 301
+/property-management-surprise-az/ /surprise-property-management 301
+/property-management-surprise-az/index.html /surprise-property-management 301
+# The home page used to be served from a preview file name.
+/Homepage%20Motion%20Preview / 301
+/Homepage%20Motion%20Preview.html / 301

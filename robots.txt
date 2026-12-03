@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /advanced-marketing-platform
+Disallow: /services-step-2
+Disallow: /success
+Disallow: /amp-success
+
+Sitemap: /sitemap.xml

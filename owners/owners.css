@@ -1,0 +1,68 @@
+main {
+  --owner-display: Baskervville, Georgia, serif;
+  --owner-text: Bricolage, sans-serif;
+  --owner-subhead: clamp(20px, 1.8vw, 25px);
+  font: 400 1rem/1.55 var(--owner-text);
+}
+main :is(h1,h2) {font-family:var(--owner-display);font-weight:400}
+main h3 {font:600 var(--owner-subhead)/1.25 var(--owner-text);letter-spacing:-.02em}
+main :is(label,summary,.cta,.consultation-cta,.owner-calculator-cards p) {font-weight:600}
+main :is(input,select,textarea) {font-family:var(--owner-text);font-weight:400}
+main :is(small,figcaption,.owner-tool-note,.chart-legend) {font-size:.9rem;line-height:1.5}
+.owner-result h4 {font-size:1rem;font-weight:600;margin:1rem 0 .4rem}
+main{max-width:1420px}main section[id],#calculators{scroll-margin-top:90px}.postcard>img{width:100%;height:auto;display:block;border-radius:18px}.postcard>div{max-width:800px;margin:clamp(20px,4vw,55px) auto;text-align:center}.postcard h1{font-size:clamp(23px,7.1vw,68px)}.postcard p:not(.eyebrow){font-size:clamp(18px,2vw,23px)}.postcard .actions{justify-content:center;gap:22px}.eyebrow{font-weight:700;color:#855030}
+.services,.terms,.owners-section,.owner-quote{margin:clamp(36px,6vw,86px) 0}.service-grid,.terms,.owner-tool-layout{display:grid;gap:clamp(18px,3vw,44px)}.service-grid{grid-template-columns:repeat(3,1fr)}.terms,.owner-tool-layout{grid-template-columns:repeat(2,minmax(0,1fr))}.terms,.owner-tool{background:#fff9ee;border-radius:20px;padding:clamp(18px,3.5vw,48px)}main h2{margin:0 0 20px}th{text-align:left}td{text-align:right}th,td{border-bottom:1px solid #d1c5ae;padding:10px 4px}table{border-collapse:collapse;width:100%}.owner-quote{background:#244c43;color:#fff9ee;padding:clamp(24px,4vw,60px);border-radius:18px}.owner-quote blockquote{font:400 clamp(24px,3vw,36px)/1.3 var(--owner-display);margin:0 0 18px}.owner-calculator-cards{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.owner-calculator-cards a,.consultation-cta{border:1px solid #244c43;border-radius:24px;padding:10px 16px;text-decoration:none}.owner-calculator-cards p{margin:0;color:inherit}.owner-calculator-cards [aria-expanded=true],.consultation-cta{background:#244c43;color:white}.owner-tool-layout{margin-top:22px}.owner-tool form,#owner-inquiry{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.owner-tool label,#owner-inquiry label{display:grid;align-content:end;gap:5px}.owner-tool input,.owner-tool select,#owner-inquiry input:not([type=checkbox]),#owner-inquiry select,#owner-inquiry textarea{width:100%;padding:10px;border:1px solid #aa9b82;background:white;border-radius:7px;font:400 1rem/1.45 var(--owner-text)}.tool-wide,.wide{grid-column:1/-1}.owner-result-number{font:600 clamp(34px,4vw,54px)/1.1 var(--owner-text);font-variant-numeric:tabular-nums;letter-spacing:-.04em}.owner-chart svg{width:100%}.chart-legend{display:flex;flex-wrap:wrap;gap:12px}.owner-bars>div{margin:7px 0}.owner-bars>div>div{height:8px;border-radius:6px}.owner-result details{margin:22px 0}.owner-result a{display:inline-block}.owner-tool-note{font-size:.88rem}.trap{position:absolute;left:-10000px}#owner-inquiry [hidden]{display:none}
+@media(max-width:760px){.terms,.service-grid,.owner-tool-layout{grid-template-columns:1fr}.postcard>div{text-align:left}.postcard .actions{justify-content:flex-start}}
+@media(max-width:470px){.owner-tool form,#owner-inquiry{grid-template-columns:1fr}}
+
+.postcard h1 span{display:block;white-space:nowrap}
+.owner-calculator-cards{gap:2px;margin:24px 0 0;align-items:end}
+.owner-calculator-cards a{position:relative;border:0;border-radius:0;padding:12px 23px 10px 15px;color:#463720;background:#dfc495;clip-path:polygon(0 8px,6px 0,calc(100% - 16px) 0,100% 100%,0 100%)}
+.owner-calculator-cards a[aria-expanded=true]{background:#efd6a7;color:#352c21;padding-top:16px}
+.owner-calculator-cards a:focus-visible{outline:none;text-decoration:underline}
+.owner-tool{border:1px solid #d5b47c;border-top:9px solid #efd6a7;border-radius:0 14px 14px 14px}
+#owner-consultation{margin:clamp(36px,6vw,86px) 0}
+.inquiry-layout{display:grid;gap:clamp(18px,4vw,56px);grid-template-columns:1.6fr 1fr}
+.inquiry-head{display:block;text-align:left;margin-bottom:24px}.inquiry-head h2{margin-bottom:.5rem}.inquiry-head p{margin:0}
+#owner-inquiry{display:flex;flex-direction:column;background:#fff9ee;padding:clamp(18px,3vw,40px);border-radius:18px}
+#owner-inquiry fieldset{min-width:0;border:0;padding:0 0 22px;margin:0;border-bottom:1px solid #d7cbb6}
+#owner-inquiry legend{font:600 var(--owner-subhead)/1.25 var(--owner-text);margin-bottom:14px}
+.form-grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.owner-contact{align-self:start;background:#244c43;color:white;padding:clamp(20px,3vw,42px);border-radius:18px}
+
+@media(max-width:760px){.inquiry-layout{grid-template-columns:1fr}.owner-calculator-cards{display:grid;grid-template-columns:1fr 1fr}.owner-calculator-cards a{align-self:stretch;font-size:.92rem}}
+@media(max-width:470px){.form-grid{grid-template-columns:1fr}}
+
+.service-art {
+  display: block;
+  width: 100%;
+  height: clamp(90px, 9vw, 155px);
+  object-fit: contain;
+  object-position: left bottom;
+  mix-blend-mode: multiply;
+}
+.contact-art {
+  display: block;
+  width: min(92%, 460px);
+  height: auto;
+  margin: clamp(24px, 3vw, 48px) auto 0;
+}
+
+.owner-reviews {margin-block:clamp(3rem,7vw,7rem)}
+
+.review-heading {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.review-window {max-height:min(78vh,840px);overflow:auto;overscroll-behavior:contain;background:#f2ecdf;border-radius:18px;padding-inline:clamp(.7rem,2vw,1.6rem);mask-image:linear-gradient(transparent,#000 5%,#000 94%,transparent)}
+.review-masonry {columns:3;column-gap:1rem;padding-top:1rem}
+.review-masonry figure {display:inline-block;vertical-align:top;break-inside:avoid;width:100%;box-sizing:border-box;margin:0 0 1rem;padding:clamp(1rem,2vw,1.7rem);background:white;color:#302c25;border:1px solid #ded7cc;border-radius:14px;box-shadow:0 2px 4px #3829100d}
+.review-masonry figcaption {display:flex;gap:.65rem;align-items:center}
+.review-avatar {display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:#e2ebe2;color:#244c43;font-weight:700}
+.review-masonry figure:nth-child(3n) .review-avatar {background:#f5deca;color:#81432b}
+.review-stars {display:block;color:#985b09;letter-spacing:.04em;margin:.7rem 0}
+.review-masonry blockquote {margin:0 0 1rem;font:inherit}
+.review-masonry small {color:#59584c}
+.review-masonry a {color:inherit}
+@media(max-width:900px){.review-masonry{columns:2}}
+@media(max-width:580px){.review-masonry{columns:1}}
+
+#owner-inquiry .board-field label[data-label] {display:flex;align-items:baseline;gap:.15em}
+.owner-tool[id] {scroll-margin-top:6rem}
