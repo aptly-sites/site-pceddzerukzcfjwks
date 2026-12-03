@@ -80,10 +80,14 @@ main p { margin: 0; }
 .article-heading .eyebrow { text-underline-offset: .28em; }
 .article-heading h1 { font-size: clamp(2.5rem, 5.9vw, 5rem); margin-block: .65rem 1rem; }
 .article-heading p { max-width: 580px; margin-inline: auto; font-size: 1.16rem; }
-.article-art { width: 100%; aspect-ratio: 2.7; height: auto; object-fit: cover; object-position: center; border-radius: 26px; }
+.article-art { margin-block-start: 1.1rem; width: 100%; aspect-ratio: 2.7; height: auto; object-fit: cover; object-position: center; border-radius: 26px; }
 .article-body { max-width: 690px; margin: 2.5rem auto 0; font-size: 1.1rem; line-height: 1.7; }
-.article-body section { margin-bottom: 1.8rem; }
-.article-body section h2 { font-size: clamp(1.5rem, 3.3vw, 2rem); margin-bottom: .65rem; }
+.article-body section + section { margin-block-start: clamp(2rem, 4vw, 3rem); }
+.article-body section > * + * { margin-block-start: 1rem; }
+.article-body section h2 { font-size: clamp(1.5rem, 3.3vw, 2rem); }
+.article-body :is(ul, ol) { padding-inline-start: 1.5em; }
+.article-body li + li { margin-block-start: .65rem; }
+.article-body > .button { margin-block-start: 1.5rem; }
 .related { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 3rem; }
 
 @media (max-width: 950px) {
