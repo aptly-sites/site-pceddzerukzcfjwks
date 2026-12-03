@@ -66,7 +66,8 @@ main{overflow-anchor:none}
 body:not(.static) .scene:not(#valley){top:122px}@media(max-width:1000px){body:not(.static) .scene:not(#valley){top:140px}}
 
 .scene:not(#valley){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
-.scene:not(#valley)>.art{grid-row:1;object-position:center 45%}
+.scene-art{position:relative;grid-row:1;min-width:0;min-height:0}
+.scene-art > .art{position:absolute;inset:0;width:100%;height:100%;object-position:center 45%}
 #team>.art{object-position:center 30%}
 .scene:not(#valley)>.copy{grid-row:2;align-self:stretch;padding:clamp(15px,2.5vh,32px) clamp(18px,3vw,52px)}
 .scene:not(#valley) .copy h2{font-size:clamp(30px,5.4cqw,62px);margin:7px 0}
@@ -76,7 +77,7 @@ body:not(.static) .scene:not(#valley){top:122px}@media(max-width:1000px){body:no
 .static .scene:not(#valley){grid-template-rows:clamp(140px,32svh,360px) auto}
 
 :is(#owners,#history,#services,#remote-owners).scene{width:min(90%,clamp(525px,75svh,820px));margin-inline:auto;left:0;right:0;text-align:center;border:1px solid #e3d7c8}
-:is(#owners,#history,#services,#remote-owners).scene>.art{object-fit:contain;object-position:center top;padding:clamp(7px,1.2vh,15px) 6% 0}
+:is(#owners,#history,#services,#remote-owners).scene .scene-art > .art{object-fit:contain;object-position:center top;padding:clamp(7px,1.2vh,15px) 6% 0}
 :is(#owners,#history,#services,#remote-owners).scene>.copy{padding:clamp(9px,1.8vh,20px) clamp(16px,3vw,48px) clamp(15px,2.7vh,32px)}
 :is(#owners,#history,#services,#remote-owners).scene>.copy h2{font:400 clamp(42px,11.2cqw,92px)/1.12 Baskervville,Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:0 auto clamp(32px,5vh,70px)}
 :is(#owners,#history,#services,#remote-owners).scene p{font-size:clamp(16px,2.2vh,21px);line-height:1.34;margin:0 auto;max-width:54ch}
@@ -103,8 +104,8 @@ header nav{font-size:17px;gap:18px}
 
 body:not(.static) :is(#history,#services,#remote-owners).scene{grid-template-rows:minmax(0,min(63svh,585px)) auto;align-content:center}
 .static :is(#history,#services,#remote-owners).scene{grid-template-rows:clamp(210px,48svh,540px) auto}
-:is(#history,#services,#remote-owners).scene>.art{padding-inline:2%}
-:is(#history,#services,#remote-owners).scene>.art{padding-top:clamp(18px,3vh,40px);object-position:center bottom}
+:is(#history,#services,#remote-owners).scene .scene-art > .art{padding-inline:2%}
+:is(#history,#services,#remote-owners).scene .scene-art > .art{padding-top:clamp(18px,3vh,40px);object-position:center bottom}
 :is(#history,#services,#remote-owners).scene>.copy{padding-top:6px}
 .history-years{list-style:none;padding:0;margin:0 auto 12px;text-align:left;font-size:clamp(15px,1.9vh,19px);line-height:1.3}
 .history-years li+li{margin-top:5px}
@@ -129,7 +130,7 @@ body:not(.static) :is(#history,#services,#remote-owners).scene{grid-template-row
 .service-benefits li+li{margin-top:.55em}
 .service-benefits li::marker{color:#b65129}
 .service-benefits strong{font-weight:700}
-#services.scene>.art{padding-top:clamp(8px,1.7vh,24px);transform:translateY(-5px)}
+#services.scene .scene-art > .art{padding-top:clamp(8px,1.7vh,24px);transform:translateY(-5px)}
 #services.scene>.copy{padding-top:clamp(14px,2vh,22px)}
 #services.scene>.copy h2{margin-bottom:clamp(20px,3vh,36px)}
 #remote-owners.scene .copy p{border:0;padding:0;margin:0 auto;font:400 clamp(16px,2.2vh,21px)/1.34 "Bricolage Grotesque",sans-serif}
@@ -308,6 +309,8 @@ header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) inv
 </style><script src="public/preview/listing-photo.js"></script><link rel="canonical" href="/">
 <style>
 @media (max-width: 760px) {
+  /* Keep the stage backdrop continuous when Safari shows more than 100svh. */
+  body > main { background: #97492e; }
   .static .stage { display: flow-root; }
   #remote-owners .analysis-link { max-width: 100%; white-space: normal; }
 }
@@ -327,7 +330,7 @@ header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) inv
     grid-template-rows: minmax(65px, 1fr) auto;
     align-content: stretch;
   }
-  body:not(.static) :is(#owners,#history,#services,#remote-owners).scene > .art {
+  body:not(.static) :is(#owners,#history,#services,#remote-owners).scene .scene-art > .art {
     object-position: center;
     padding: 8px 12px 0;
     transform: none;
@@ -367,9 +370,9 @@ header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) inv
 <section id="valley" class="scene"><div class="hero-media"><img class="art" src="public/preview/visitor-greeting.webp" alt="The five H&amp;H teammates gathered in the Phoenix desert"><video class="team-film" muted loop playsinline preload="none" aria-hidden="true" poster="public/preview/visitor-greeting.webp" data-src="public/preview/visitor-greeting.mp4"></video></div><div class="copy"><h1>We keep<br>homes happy.</h1><p>Caring for Valley rental homes and the people in them since 1977.</p><div class="hero-actions"><a class="analysis-link" href="owners/index.html#owner-consultation">Get a free rental analysis</a><a class="analysis-link" href="rentals/index.html">Find your next home</a></div></div></section>
 <svg class="swirl" aria-hidden="true" viewBox="0 0 1000 700" preserveAspectRatio="none"><path id="stroke" d="M-57.13,629.83 c187.47,12.44,600.84,24.41,931.3,2.74c252.57-16.56,485.46,5.05,449.45-83.59c-13.59-33.45-521.46-57.81-753.14-56.18 c-191.44,1.34-589.4,29.38-591.17,45.22c-1.77,15.78,342.4,40.84,574.98,45.22c375.93,7.08,511.08-23.08,574.98-37 c28.86-6.28,223.87-30.24,202.64-71.98c-16.8-33.02-204.62-70.15-692.58-106.15c-171.23-12.63-422.21-27.5-560.82-4.73 C56.44,367,2.9,396.52,13.16,412.88c21.88,34.88,469.45,28.45,719.29,23.74c323.25-6.1,420.44-33.95,493.52-60.37 c21.14-7.65,119.91-27.94,101.7-65.69c-34.87-72.29-463.53-119.3-809.83-97.29c-233.92,14.87-518.61,43.21-502.7,62.98 c10.98,13.66,197.66,28.78,652.52,30.19c273.33,0.85,383.73-0.68,506.14-28.78c35.92-8.24,166.02-38.1,161.97-75.36 c-7.28-66.94-444.6-132.17-826.02-123.32C282.06,84.26,4.16,96.62,8.21,144.57c8.1,60.29,500.23,22.2,635.16,22.1 c408.55-0.3,502.27-47.46,538.54-57.55c46.45-12.92,131.27-43.78,118.32-61.58c-25.97-35.69-385.95-24.78-624.46-24.75 c-195.46,0.02-458.66-2.97-691.31,8.91" fill="none" stroke="#97492e" stroke-linecap="round" pathLength="1" stroke-dasharray="1 2"/></svg>
 <section class="statement" id="intro"><h2>Old school service. Modern tools.</h2></section>
-<section id="owners" class="scene" aria-labelledby="problem-title" style="--bg:#fff;--fg:#452a1e"><img class="art" src="public/preview/manager-moves-on.webp" alt="A property manager carries his sign away while a Phoenix rental home stays in place."><div class="copy"><h2 id="problem-title">Property managers come and go. Your investment doesn't.</h2><p>Every hot market brings a new wave of management companies to Phoenix. Every cold one takes most of them away. Your rental needs someone who will still be here for the next lease, the next roof, and the next market cycle.</p><p>We've been that company for nearly five decades.</p></div></section>
+<section id="owners" class="scene" aria-labelledby="problem-title" style="--bg:#fff;--fg:#452a1e"><div class="scene-art"><img class="art" src="public/preview/manager-moves-on.webp" alt="A property manager carries his sign away while a Phoenix rental home stays in place."></div><div class="copy"><h2 id="problem-title">Property managers come and go. Your investment doesn't.</h2><p>Every hot market brings a new wave of management companies to Phoenix. Every cold one takes most of them away. Your rental needs someone who will still be here for the next lease, the next roof, and the next market cycle.</p><p>We've been that company for nearly five decades.</p></div></section>
 <section id="history" class="scene" aria-labelledby="history-title" style="--bg:#fff;--fg:#452a1e">
-<img class="art" src="public/preview/history-file.webp" alt="An H&amp;H property manager looks through house files labeled from 1977 to today.">
+<div class="scene-art"><img class="art" src="public/preview/history-file.webp" alt="An H&amp;H property manager looks through house files labeled from 1977 to today."></div>
 <div class="copy"><h2 id="history-title">We've seen this market before.</h2>
 <ul class="history-years">
 <li><strong>1977</strong><span>H&amp;H opens its doors in Phoenix.</span></li>
@@ -379,7 +382,7 @@ header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) inv
 <li><strong>Today</strong><span>Higher rates, a cooler market, and the same steady hand.</span></li>
 </ul><p>Whatever comes next, we have already managed through something like it.</p></div></section>
 <section id="services" class="scene" aria-labelledby="services-title" style="--bg:#fff;--fg:#452a1e">
-<img class="art" src="public/preview/cowboy-at-desk.webp" alt="A smiling cowboy answers the phone at his desk beside a computer.">
+<div class="scene-art"><img class="art" src="public/preview/cowboy-at-desk.webp" alt="A smiling cowboy answers the phone at his desk beside a computer."></div>
 <div class="copy"><h2 id="services-title">What good management feels like.</h2>
 <ul class="service-benefits">
 <li><strong>A person answers.</strong> Call during business hours and you talk to someone who knows your property.</li>
@@ -388,7 +391,7 @@ header .brand,header>nav a{color:#fff}header .brand img{filter:brightness(0) inv
 <li><strong>Everything online.</strong> Owner portal, digital statements, and documents whenever you want them.</li>
 </ul></div></section>
 <section id="remote-owners" class="scene" aria-labelledby="remote-title" style="--bg:#fff;--fg:#452a1e">
-<img class="art" src="public/preview/owner-sees-lantern.webp" alt="A manager photographs a lantern at a Valley rental home while its owner views the photo on his tablet.">
+<div class="scene-art"><img class="art" src="public/preview/owner-sees-lantern.webp" alt="A manager photographs a lantern at a Valley rental home while its owner views the photo on his tablet."></div>
 <div class="copy"><h2 id="remote-title">You live somewhere else. We live here.</h2><p>Most of our owners don't live in Arizona. Some have never seen their property in person. They rely on us to be their eyes, ears, and judgment in the Valley, and many have for 30 years.</p><a class="analysis-link" href="owners/index.html#owner-consultation">Get a free rental analysis</a></div></section>
 
 
