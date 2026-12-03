@@ -124,3 +124,9 @@ main p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.article-body table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 1.2rem; font-size: clamp(.86rem, 2.4vw, 1rem); line-height: 1.4; }
+.article-body th, .article-body td { padding: .6rem .5rem; border: 1px solid #d8cbb5; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.article-body th { background: #efe6d5; }
+.article-body table p { margin: 0; }
+.article-body li > p { margin-block: .3rem; }
